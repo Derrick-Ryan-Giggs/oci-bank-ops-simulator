@@ -1,0 +1,16 @@
+# Generated data (synthetic IDs and phone numbers, re-creatable from the seed)
+generator/out/
+*.csv
+*.csv.gz
+
+# Python
+.venv/
+__pycache__/
+
+# Secrets and Oracle wallet
+.env
+*.pem
+*.key
+wallet*/
+Wallet_*
+*.zip
