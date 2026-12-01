@@ -23,7 +23,7 @@ A synthetic, bank-and-telco-style platform on Oracle Cloud (OCI), built to pract
 - Create only Always Free eligible resources. Label each resource as Always Free or not before creating it.
 - Do not create a lifecycle rule that deletes objects, except scoped to a `tmp/` prefix only.
 - Keep the generator script in GitHub with a fixed seed so everything is re-creatable. Generated CSVs stay out of GitHub.
-- No downloads over a few MB. State the size before any download. The only expected download is the ADB wallet (a few KB), and only if a local client is needed.
+- The only expected download is the ADB wallet (a few KB), and only if a local client is needed.
 - Always Free Autonomous Database may be stopped after a period of inactivity and reclaimed if left stopped long enough. Check the current Always Free docs for exact limits, and plan a small recurring query or manual restart after credits end.
 - Never use the ADMIN user for the app or dashboard. Use a dedicated schema user.
 - Never put passwords or tokens in scripts or in GitHub. The schema user's password is held in OCI Vault.
@@ -76,8 +76,6 @@ Constraints: primary keys on all tables, foreign keys from transactions to accou
 - **Referential integrity:** every transaction references a real account created by the Faker load.
 
 ## 6. Phases
-
-Each phase has a "done when" check. Tick the box in section 10 as we go.
 
 ### Phase 1: Safe foundation (console)
 - Create compartment `enterprise-platform` (Identity and Security, Compartments).
